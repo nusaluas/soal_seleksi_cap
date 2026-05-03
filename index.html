@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleksi Masuk SMP Bilingual YCAP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Lora', serif; }
+        
+        /* Stabilisasi Layout Utama */
+        html, body { 
+            height: 100%; 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.15); border-radius: 10px; }
+
+        #app-root { height: 100%; width: 100%; }
+        
+        input:focus { ring: 0; outline: none; }
+    </style>
+</head>
+<body class="bg-slate-100">
+
+    <div id="app-root">
+        <!-- Konten akan disuntikkan oleh JavaScript -->
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw_VGojZQ2p2lK3ZKs2edJvLT7G5TFrr8omk_IRYfI2Su-KZmHDF3kIKXJKKYo755umWQ/exec"; 
+        const BACKGROUND_URL = "https://static.wixstatic.com/media/0428ae_1e0087eaa40d4d68b7a25ca3b52b6a07~mv2.jpeg/v1/fill/w_824,h_406,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0428ae_1e0087eaa40d4d68b7a25ca3b52b6a07~mv2.jpeg";
+        const TOTAL_TIME_SECONDS = 90 * 60;
+
+        const examData = {
+            categories: [
+                {
+                    id: 'umum',
+                    title: 'Pengetahuan Umum',
+                    shortCode: 'PU',
+                    color: 'bg-blue-600 text-white bg-blue-700',
+                    icon: 'globe',
+                    questions: [
+                        { q: "Ibukota negara Indonesia adalah...", options: ["Bandung", "Surabaya", "Jakarta", "Medan"], correct: 2 },
+                        { q: "Lagu kebangsaan Indonesia adalah...", options: ["Bagimu Negeri", "Indonesia Raya", "Tanah Airku", "Garuda Pancasila"], correct: 1 },
+                        { q: "Hari Kemerdekaan Republik Indonesia diperingati setiap tanggal...", options: ["10 November", "1 Juni", "17 Agustus", "20 Mei"], correct: 2 },
+                        { q: "Pulau terluas di Indonesia adalah...", options: ["Jawa", "Sulawesi", "Papua", "Bali"], correct: 2 },
+                        { q: "Presiden Republik Indonesia saat ini adalah...", options: ["Prabowo Subianto", "Soeharto", "Soekarno", "B.J. Habibie"], correct: 0 },
+                        { q: "Papua merupakan provinsi yang berada di bagian... Indonesia.", options: ["Utara", "Barat", "Timur", "Selatan"], correct: 2 },
+                        { q: "Ibukota Provinsi Papua Barat Daya adalah...", options: ["Jayapura", "Sorong", "Manokwari", "Timika"], correct: 1 },
+                        { q: "Salah satu suku yang berada di wilayah Papua Barat Daya adalah suku...", options: ["Asmat", "Dani", "Lani", "Moi"], correct: 3 },
+                        { q: "Sungai terpanjang dan terluas di Papua adalah Sungai...", options: ["Mamberamo", "Digul", "Baliem", "Taritatu"], correct: 0 },
+                        { q: "Salah satu hewan khas Papua yang langka dan dilindungi adalah...", options: ["Komodo", "Orangutan", "Cendrawasih", "Elang Jawa"], correct: 2 },
+                        { q: "Bendera negara Indonesia terdiri dari dua warna, yaitu...", options: ["Merah dan putih", "Biru dan putih", "Merah dan biru", "Hijau dan putih"], correct: 0 },
+                        { q: "Semboyan negara Indonesia adalah...", options: ["Tut Wuri Handayani", "Bhinneka Tunggal Ika", "Merdeka atau Mati", "Indonesia Hebat"], correct: 1 },
+                        { q: "Salah satu tarian tradisional yang berasal dari Papua adalah...", options: ["Tari Saman", "Tari Kecak", "Tari Yospan", "Tari Piring"], correct: 2 },
+                        { q: "Gunung tertinggi di Indonesia adalah...", options: ["Gunung Semeru", "Gunung Rinjani", "Puncak Jaya", "Gunung Merapi"], correct: 2 },
+                        { q: "Mata uang resmi Indonesia adalah...", options: ["Dollar", "Ringgit", "Rupiah", "Yen"], correct: 2 }
+                    ]
+                },
+                {
+                    id: 'bahasa',
+                    title: 'Bahasa Indonesia',
+                    shortCode: 'BI',
+                    color: 'bg-emerald-600 text-white bg-emerald-700',
+                    icon: 'book-open',
+                    reading: "Raja Ampat adalah sebuah tempat yang sangat indah di Papua, Indonesia. Raja Ampat terdiri dari empat pulau utama, yaitu Waigeo, Misool, Salawati, dan Batanta. Pulau-pulau ini dikelilingi oleh laut yang sangat jernih dan kaya akan kehidupan bawah laut. Banyak wisatawan datang ke Raja Ampat untuk menyelam dan melihat berbagai jenis ikan dan terumbu karang yang hanya ada di sana. Selain itu, Raja Ampat juga dikenal sebagai rumah bagi burung-burung yang langka dan endemik, yang hanya bisa ditemukan di daerah tersebut. Keindahan alamnya menjadikan Raja Ampat sebagai salah satu tujuan wisata dunia yang sangat terkenal.\n\nSelain keindahan bawah lautnya, Raja Ampat juga memiliki pemandangan alam berupa perbukitan karst yang menjulang tinggi dan memukau. Air lautnya yang berwarna biru kehijauan membuat siapa saja yang melihatnya merasa kagum. Penduduk setempat hidup dengan menjaga kelestarian alam dan budaya mereka. Mereka juga menyambut wisatawan dengan ramah dan penuh keramahan. Banyak kegiatan yang bisa dilakukan di sana, seperti snorkeling, menyelam, dan menjelajahi pulau-pulau kecil. Oleh karena itu, Raja Ampat tidak hanya menjadi tempat wisata, tetapi juga menjadi contoh penting dalam menjaga keindahan alam Indonesia.",
+                    questions: [
+                        { q: "Raja Ampat terdiri dari berapa pulau utama?", options: ["Empat pulau utama", "Tiga pulau utama", "Dua pulau utama", "Lima pulau utama"], correct: 0 },
+                        { q: "Apa yang membuat Raja Ampat terkenal di dunia?", options: ["Keindahan alam bawah laut dan keanekaragaman hayati", "Banyak gedung tinggi", "Banyak kendaraan bermotor", "Banyak taman hiburan"], correct: 0 },
+                        { q: "Apa yang dapat dilihat wisatawan di Raja Ampat?", options: ["Ikan dan terumbu karang", "Gedung-gedung pencakar langit", "Hutan-hutan besar", "Kota-kota besar"], correct: 0 },
+                        { q: "Selain ikan dan terumbu karang, Raja Ampat juga dikenal sebagai rumah bagi ...", options: ["Burung langka dan endemik", "Keluarga hewan mamalia besar", "Banyak ikan paus", "Taman bunga yang luas"], correct: 0 },
+                        { q: "Mengapa Raja Ampat menjadi tujuan wisata dunia yang terkenal?", options: ["Karena memiliki banyak burung", "Karena memiliki banyak taman hiburan", "Karena memiliki keindahan alam yang sangat luar biasa", "Karena banyak kendaraan bermotor"], correct: 2 },
+                        { q: "Raja Ampat terdiri dari empat pulau utama, yaitu Waigeo, Misool, Salawati, dan", options: ["Batanta", "Bali", "Sumatera", "Lombok"], correct: 0 },
+                        { q: "Raja Ampat dikenal dengan kehidupan bawah laut yang ... dan penuh dengan berbagai jenis ikan.", options: ["Kotor", "Jernih", "Suram", "Gelap"], correct: 1 },
+                        { q: "Burung yang ada di Raja Ampat sangat ... dan hanya bisa ditemukan di tempat itu.", options: ["Langka", "Mudah ditemukan", "Dapat ditemukan di banyak tempat", "Tidak penting"], correct: 0 },
+                        { q: "Kata \"terkenal\" dalam bacaan berarti ...", options: ["Banyak orang tahu", "Tidak dikenal", "Tidak penting", "Baru ditemukan"], correct: 0 },
+                        { q: "Kata \"keanekaragaman\" dalam bacaan berarti ...", options: ["Banyaknya jenis makhluk hidup yang berbeda", "Keteraturan semua makhluk hidup", "Tidak adanya makhluk hidup", "Semua makhluk hidup yang sama"], correct: 0 },
+                        { q: "Selain keindahan bawah laut, Raja Ampat juga memiliki pemandangan berupa ...", options: ["Gedung-gedung tinggi", "Perbukitan karst", "Jalan raya yang luas", "Sawah yang luas"], correct: 1 },
+                        { q: "Warna air laut di Raja Ampat digambarkan sebagai ...", options: ["Merah kecokelatan", "Biru kehijauan", "Hitam pekat", "Kuning terang"], correct: 1 },
+                        { q: "Bagaimana sikap penduduk setempat terhadap wisatawan?", options: ["Acuh tak acuh", "Tidak peduli", "Ramah dan penuh keramahan", "Menjauh dari wisatawan"], correct: 2 },
+                        { q: "Kegiatan yang dapat dilakukan wisatawan di Raja Ampat adalah", options: ["Bermain di taman hiburan", "Berbelanja di mall", "Snorkeling dan menyelam", "Menonton film di bioskop"], correct: 2 },
+                        { q: "Mengapa Raja Ampat menjadi contoh penting dalam menjaga alam?", options: ["Karena banyak wisatawan datang", "Karena memiliki gedung tinggi", "Karena penduduk menjaga kelestarian alam dan budaya", "Karena memiliki banyak kendaraan"], correct: 2 }
+                    ]
+                },
+                {
+                    id: 'english',
+                    title: 'English',
+                    shortCode: 'EN',
+                    color: 'bg-indigo-600 text-white bg-indigo-700',
+                    icon: 'languages',
+                    reading: "Hello, my name is Sita. I am seven years old. I am a student, and I go to school every day. I go to school in the morning with my friends. At school, I learn many things such as reading, writing, and counting. I use a pencil to write in my book, and I like studying with my teacher. At school, I also learn about animals and things around me. For example, a cat says \"meow,\" and it is a cute animal. I also learn the names of fruits and vegetables. An apple is a fruit, and a banana is yellow and sweet. A rabbit is another animal, and it likes to eat carrots.\n\nEvery day, I have a daily routine. I eat rice and vegetables for breakfast before going to school. After studying, I go home and rest. At night, I get ready to sleep and say \"good night\" to my family. I feel happy because I can learn many new things every day.",
+                    questions: [
+                        { q: "What is her name?", options: ["Sinta", "Sita", "Rina", "Dita"], correct: 1 },
+                        { q: "How old is she?", options: ["Six", "Seven", "Eight", "Nine"], correct: 1 },
+                        { q: "Is she a student?", options: ["Yes, she is", "No, she is not", "Maybe", "I don't know"], correct: 0 },
+                        { q: "When does she go to school?", options: ["In the morning", "At night", "In the evening", "At noon"], correct: 0 },
+                        { q: "Who does she go to school with?", options: ["Her parents", "Her teacher", "Her friends", "Her neighbors"], correct: 2 },
+                        { q: "What does she learn at school?", options: ["Cooking and singing", "Reading, writing, and counting", "Driving and swimming", "Dancing and painting"], correct: 1 },
+                        { q: "What does she use to write?", options: ["Pen", "Pencil", "Chalk", "Crayon"], correct: 1 },
+                        { q: "What does a cat say?", options: ["Moo", "Bark", "Meow", "Roar"], correct: 2 },
+                        { q: "Is a cat an animal?", options: ["Yes, it is", "No, it is not", "Maybe", "Not sure"], correct: 0 },
+                        { q: "What fruits are in the text?", options: ["Mango and orange", "Apple and banana", "Grape and melon", "Pineapple and papaya"], correct: 1 },
+                        { q: "What color is a banana?", options: ["Red", "Blue", "Yellow", "Green"], correct: 2 },
+                        { q: "What does a rabbit eat?", options: ["Meat", "Rice", "Carrot", "Bread"], correct: 2 },
+                        { q: "What does she eat for breakfast?", options: ["Bread and milk", "Rice and vegetables", "Noodles and eggs", "Fruit and juice"], correct: 1 },
+                        { q: "Where does she go after school?", options: ["To the market", "To the park", "To school again", "To home"], correct: 3 },
+                        { q: "What does she say at night?", options: ["Good morning", "Good afternoon", "Good evening", "Good night"], correct: 3 }
+                    ]
+                },
+                {
+                    id: 'etika',
+                    title: 'Moral & Etika',
+                    shortCode: 'ME',
+                    color: 'bg-rose-600 text-white bg-rose-700',
+                    icon: 'heart',
+                    questions: [
+                        { q: "Ketika melihat temanmu kesulitan membawa banyak buku, sebaiknya kamu ...", options: ["Membiarkannya", "Menertawakannya", "Membantu", "Menyuruh hati-hati"], correct: 2 },
+                        { q: "Jika kamu berbuat salah kepada orang lain, sikap yang baik adalah", options: ["Pura-pura tidak tahu", "Meminta maaf", "Menyalahkan orang lain", "Diam saja"], correct: 1 },
+                        { q: "Kamu menemukan dompet di jalan yang berisi uang. Tindakan yang paling tepat adalah ...", options: ["Mengambil sedikit", "Menyimpan", "Menyerahkan ke guru/petugas", "Memberi teman"], correct: 2 },
+                        { q: "Saat guru sedang berbicara di kelas, kamu sebaiknya...", options: ["Bermain", "Mendengarkan", "Mengobrol", "Melamun"], correct: 1 },
+                        { q: "Berikut ini contoh perilaku jujur adalah", options: ["Mencontek", "Mengakui kesalahan", "Mengambil barang orang", "Berbohong"], correct: 1 },
+                        { q: "Ketika melihat temanmu jatuh di halaman sekolah, sebaiknya kamu ...", options: ["Menertawakannya", "Membiarkannya", "Menolong dan menanyakan keadaannya", "Pergi menjauh"], correct: 2 },
+                        { q: "Jika kamu meminjam barang milik teman, sebaiknya kamu ...", options: ["Tidak mengembalikannya", "Mengembalikan tepat waktu", "Menyembunyikannya", "Memberikannya ke orang lain"], correct: 1 },
+                        { q: "Saat kamu terlambat datang ke sekolah, sikap yang benar adalah ...", options: ["Masuk diam-diam tanpa izin", "Memberi alasan yang tidak jujur", "Meminta izin dan menjelaskan dengan jujur", "Pulang kembali ke rumah"], correct: 2 },
+                        { q: "Ketika bermain bersama teman, kamu harus ...", options: ["Egois", "Curang", "Adil dan jujur", "Menang sendiri"], correct: 2 },
+                        { q: "Jika melihat sampah berserakan di kelas, sebaiknya kamu", options: ["Membiarkannya", "Menyuruh orang lain", "Membersihkannya", "Menendangnya"], correct: 2 },
+                        { q: "Saat temanmu sedang berbicara, kamu sebaiknya", options: ["Memotong pembicaraan", "Mendengarkan dengan baik", "Mengabaikannya", "Berjalan pergi"], correct: 1 },
+                        { q: "Jika kamu tidak sengaja merusak barang orang lain, kamu harus ...", options: ["Diam saja", "Menyalahkan orang lain", "Mengaku dan meminta maaf", "Menyembunyikan barang tersebut"], correct: 2 },
+                        { q: "Ketika bekerja kelompok, sikap yang baik adalah ...", options: ["Tidak ikut bekerja", "Menyuruh teman", "Bekerja sama dengan teman", "Bermain sendiri"], correct: 2 },
+                        { q: "Jika kamu melihat temanmu mencontek, sebaiknya kamu ...", options: ["Ikut mencontek", "Membiarkannya", "Mengingatkan dengan baik", "Menertawakannya"], correct: 2 },
+                        { q: "Saat berbicara dengan guru, sikap yang baik adalah ...", options: ["Berteriak", "Bersikap sopan", "Membelakangi guru", "Tidak mendengarkan"], correct: 1 }
+                    ]
+                },
+                {
+                    id: 'matematika',
+                    title: 'Matematika',
+                    shortCode: 'MT',
+                    color: 'bg-amber-500 text-white bg-amber-600',
+                    icon: 'calculator',
+                    questions: [
+                        { q: "245 + 137 = ...", options: ["372", "382", "392", "402"], correct: 1 },
+                        { q: "568 + 249 =", options: ["807", "817", "827", "837"], correct: 1 },
+                        { q: "324 + 486 = ...", options: ["800", "810", "820", "830"], correct: 1 },
+                        { q: "729 + 158 = ...", options: ["877", "887", "897", "907"], correct: 1 },
+                        { q: "654 - 278 = ...", options: ["366", "376", "386", "396"], correct: 1 },
+                        { q: "900 - 457 = ...", options: ["433", "443", "453", "463"], correct: 1 },
+                        { q: "782 - 369 = ...", options: ["403", "413", "423", "433"], correct: 1 },
+                        { q: "615 - 248 = ...", options: ["357", "367", "377", "387"], correct: 1 },
+                        { q: "14 × 6 = ...", options: ["74", "84", "94", "104"], correct: 1 },
+                        { q: "18 × 5 = ...", options: ["80", "85", "90", "95"], correct: 2 },
+                        { q: "12 × 7 = ...", options: ["72", "82", "84", "94"], correct: 2 },
+                        { q: "16 × 4 = ...", options: ["54", "64", "74", "84"], correct: 1 },
+                        { q: "72 ÷ 8 = ...", options: ["7", "8", "9", "10"], correct: 2 },
+                        { q: "90 ÷ 5 = ...", options: ["16", "17", "18", "19"], correct: 2 },
+                        { q: "84 ÷ 7 = ...", options: ["10", "11", "12", "13"], correct: 2 },
+                        { q: "96 ÷ 6 = ...", options: ["14", "15", "16", "17"], correct: 2 },
+                        { q: "Ibu membeli 5 kantong jeruk. Setiap kantong berisi 8 jeruk. Berapa jumlah jeruk?", options: ["35", "40", "45", "50"], correct: 1 },
+                        { q: "Andi memiliki 60 permen. Dibagikan kepada 5 teman sama rata. Setiap teman mendapat ...", options: ["10", "11", "12", "13"], correct: 2 },
+                        { q: "Siti memiliki 120 buku. Ia memberikan 35 buku. Sisa buku adalah ...", options: ["75", "85", "95", "105"], correct: 1 },
+                        { q: "Di kelas ada 24 siswa. Dibagi 4 kelompok. Tiap kelompok berisi ...", options: ["5", "6", "7", "8"], correct: 1 }
+                    ]
+                }
+            ]
+        };
+
+        // --- STATE MANAGEMENT ---
+        let state = {
+            view: 'landing',
+            studentInfo: { name: '', id: '' },
+            currentCatIndex: 0,
+            userAnswers: {},
+            timeLeft: TOTAL_TIME_SECONDS,
+            isSubmitting: false,
+            timerInterval: null
+        };
+
+        const appRoot = document.getElementById('app-root');
+
+        function setState(newState) {
+            state = { ...state, ...newState };
+            render();
+        }
+
+        // --- UTILS ---
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // --- ACTIONS ---
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (state.timeLeft > 0) {
+                    state.timeLeft -= 1;
+                    const timerEl = document.getElementById('timer-display');
+                    if (timerEl) {
+                        timerEl.innerText = formatTime(state.timeLeft);
+                        if (state.timeLeft < 600) {
+                            document.getElementById('timer-container')?.classList.add('bg-red-500/20', 'border-red-400', 'animate-pulse');
+                        }
+                    }
+                } else {
+                    finishExam('Waktu Habis');
+                }
+            }, 1000);
+        }
+
+        async function submitResults(statusLabel = 'Selesai Tepat Waktu') {
+            if (!SCRIPT_URL) {
+                console.warn("URL Google Script belum diatur.");
+                setState({ view: 'finished', isSubmitting: false });
+                return;
+            }
+
+            setState({ isSubmitting: true });
+
+            const categoryScores = {};
+            const detailedData = {};
+
+            examData.categories.forEach(cat => {
+                let correctInCategory = 0;
+                cat.questions.forEach((q, idx) => {
+                    const ansIdx = state.userAnswers[`${cat.id}-${idx}`];
+                    const isCorrect = ansIdx === q.correct;
+                    if (isCorrect) correctInCategory++;
+                    
+                    const prefix = `${cat.shortCode}_${idx + 1}`;
+                    detailedData[`${prefix}_Pertanyaan`] = q.q;
+                    detailedData[`${prefix}_Jawaban_Siswa`] = ansIdx !== undefined ? q.options[ansIdx] : "Tidak dijawab";
+                    detailedData[`${prefix}_Hasil`] = isCorrect ? "Benar" : "Salah";
+                });
+                categoryScores[`Skor_${cat.title}`] = correctInCategory;
+            });
+
+            const totalQuestions = examData.categories.reduce((acc, cat) => acc + cat.questions.length, 0);
+            const totalCorrect = Object.values(categoryScores).reduce((acc, val) => acc + val, 0);
+
+            const payload = {
+                timestamp: new Date().toLocaleString('id-ID'),
+                nama: state.studentInfo.name,
+                nomor_peserta: state.studentInfo.id,
+                status: statusLabel,
+                total_benar: totalCorrect,
+                total_soal: totalQuestions,
+                persentase: Math.round((totalCorrect / totalQuestions) * 100) + '%',
+                ...categoryScores,
+                ...detailedData
+            };
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (error) {
+                console.error("Gagal mengirim data:", error);
+            } finally {
+                clearInterval(state.timerInterval);
+                setState({ view: 'finished', isSubmitting: false });
+            }
+        }
+
+        function startExam() {
+            if (!state.studentInfo.name.trim() || !state.studentInfo.id.trim()) return;
+            setState({ view: 'exam' });
+            startTimer();
+        }
+
+        function finishExam(status = 'Selesai Tepat Waktu') {
+            submitResults(status);
+        }
+
+        function handleAnswer(catId, qIdx, ansIdx) {
+            const key = `${catId}-${qIdx}`;
+            state.userAnswers[key] = ansIdx;
+            
+            const buttons = document.querySelectorAll(`[data-q="${key}"]`);
+            buttons.forEach((btn, idx) => {
+                const check = btn.querySelector('.check-mark');
+                const text = btn.querySelector('.ans-text');
+                if (idx === ansIdx) {
+                    btn.className = 'group relative text-left p-5 rounded-2xl border-2 transition-all duration-200 border-blue-600 bg-blue-50/80 ring-4 ring-blue-50';
+                    check.className = 'w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors border-blue-600 bg-blue-600 text-white check-mark';
+                    check.innerHTML = '<div class="w-2 h-2 bg-white rounded-full"></div>';
+                    text.className = 'text-base font-semibold leading-tight text-blue-800 ans-text';
+                } else {
+                    btn.className = 'group relative text-left p-5 rounded-2xl border-2 transition-all duration-200 border-slate-100 bg-slate-50/50 hover:border-slate-300 hover:bg-white';
+                    check.className = 'w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors border-slate-300 bg-white group-hover:border-slate-400 check-mark';
+                    check.innerHTML = '';
+                    text.className = 'text-base font-semibold leading-tight text-slate-600 ans-text';
+                }
+            });
+        }
+
+        // --- VIEWS ---
+        function renderLanding() {
+            const isFormIncomplete = !state.studentInfo.name.trim() || !state.studentInfo.id.trim();
+            return `
+                <div class="h-screen w-full relative flex flex-col items-center justify-center overflow-hidden bg-slate-100" 
+                     style="background-image: url('${BACKGROUND_URL}'); background-size: cover; background-position: center; background-attachment: fixed;">
+                    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
+                    
+                    <div class="relative z-10 max-w-5xl w-[95%] lg:w-full h-fit max-h-[95vh] bg-white/95 rounded-[2rem] md:rounded-[3rem] shadow-2xl overflow-hidden border border-white/20 flex flex-col md:flex-row backdrop-blur-md">
+                        
+                        <div class="md:w-2/5 bg-gradient-to-br from-blue-600/90 to-indigo-800/90 p-6 md:p-10 text-white flex flex-col justify-center shrink-0">
+                            <div>
+                                <h1 class="text-xl md:text-2xl lg:text-3xl font-black mb-3 leading-tight">Seleksi Masuk SMP Bilingual Cahaya Anak Papua</h1>
+                                <p class="text-blue-50 opacity-90 text-xs md:text-sm leading-relaxed mb-6">Persiapkan dirimu untuk masa depan yang gemilang bersama YCAP.</p>
+                                <div class="space-y-3 bg-white/10 p-4 md:p-5 rounded-2xl border border-white/20 backdrop-blur-sm text-white">
+                                    <p class="text-[10px] md:text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2"><i data-lucide="user" class="w-3 h-3"></i> Identitas Peserta</p>
+                                    <input type="text" id="input-name" placeholder="Nama Lengkap Siswa" class="w-full bg-white/20 border border-white/30 rounded-xl px-4 py-2.5 text-sm placeholder:text-white/60 outline-none focus:bg-white/30 transition-colors text-white" value="${state.studentInfo.name}" oninput="state.studentInfo.name = this.value; document.getElementById('btn-start').disabled = !this.value.trim() || !document.getElementById('input-id').value.trim();">
+                                    <input type="text" id="input-id" placeholder="Nomor Peserta" class="w-full bg-white/20 border border-white/30 rounded-xl px-4 py-2.5 text-sm placeholder:text-white/60 outline-none focus:bg-white/30 transition-colors text-white" value="${state.studentInfo.id}" oninput="state.studentInfo.id = this.value; document.getElementById('btn-start').disabled = !this.value.trim() || !document.getElementById('input-name').value.trim();">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-3/5 p-6 md:p-10 lg:p-12 overflow-hidden flex flex-col relative">
+                            <div class="relative z-10 flex flex-col h-full">
+                                <h2 class="text-lg md:text-xl font-bold text-slate-800 mb-4 flex items-center gap-2 shrink-0"><i data-lucide="info" class="w-5 h-5 text-blue-600"></i> Rincian Seleksi</h2>
+                                <div class="flex-1 overflow-y-auto pr-2 mb-6 custom-scrollbar">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        ${examData.categories.map(cat => `<div class="flex items-center gap-3 p-3.5 rounded-2xl shadow-sm ${cat.color.split(' ')[0]} ${cat.color.split(' ')[1]}"><div class="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center text-white shrink-0"><i data-lucide="${cat.icon}" class="w-4 h-4"></i></div><div><p class="text-[8px] font-black uppercase opacity-70">${cat.questions.length} Soal</p><p class="text-xs font-extrabold truncate">${cat.title}</p></div></div>`).join('')}
+                                    </div>
+                                </div>
+                                <div class="space-y-4 shrink-0">
+                                    <div class="flex items-center gap-3 bg-blue-50 p-3.5 rounded-2xl border border-blue-100 text-blue-800 shadow-sm"><i data-lucide="clock" class="w-4 h-4"></i><p class="text-xs md:text-sm font-bold">Waktu Pengerjaan: 90 Menit</p></div>
+                                    <button id="btn-start" ${isFormIncomplete ? 'disabled' : ''} onclick="startExam()" class="group w-full py-4 rounded-2xl font-black transition-all shadow-xl flex items-center justify-center gap-3 mt-2 bg-blue-600 hover:bg-blue-700 text-white shadow-blue-200 active:scale-95 disabled:bg-slate-200 disabled:text-slate-400">Mulai Ujian Sekarang <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-1"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderExam() {
+            const currentCat = examData.categories[state.currentCatIndex];
+            const isLast = state.currentCatIndex === examData.categories.length - 1;
+            return `
+                <div class="h-screen w-full bg-slate-50 flex flex-col overflow-y-auto custom-scrollbar" 
+                     style="background-image: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.4)), url('${BACKGROUND_URL}'); background-size: cover; background-position: center; background-attachment: fixed;">
+                    <header class="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 border-b border-white/10 p-4 sticky top-0 z-40 shadow-xl backdrop-blur-md shrink-0">
+                        <div class="max-w-5xl mx-auto flex items-center justify-between">
+                            <div class="text-white"><span class="font-black text-white block text-sm leading-none tracking-tight">SMP YCAP</span><span class="text-[10px] text-blue-200 uppercase tracking-tighter">Bilingual Cahaya Anak Papua</span></div>
+                            <div id="timer-container" class="flex items-center gap-2 px-4 py-2 rounded-2xl border-2 transition-all bg-white/10 border-white/20 text-white">
+                                <i data-lucide="clock" class="w-4 h-4 text-blue-200"></i>
+                                <span id="timer-display" class="font-mono font-black text-lg md:text-xl tracking-wider">${formatTime(state.timeLeft)}</span>
+                            </div>
+                            <div class="flex gap-1.5">${examData.categories.map((_, idx) => `<div class="h-2 rounded-full transition-all duration-500 ${idx === state.currentCatIndex ? 'bg-white w-8 md:w-12 shadow-[0_0_10px_rgba(255,255,255,0.5)]' : idx < state.currentCatIndex ? 'bg-green-400 w-3 md:w-4' : 'bg-white/20 w-3 md:w-4'}"></div>`).join('')}</div>
+                        </div>
+                    </header>
+                    <main class="flex-1 p-4 md:p-8">
+                        <div class="max-w-3xl mx-auto">
+                            <div class="mb-8 bg-white/90 p-4 rounded-2xl backdrop-blur-md shadow-sm w-full flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 text-white rounded-lg shadow-md ${currentCat.color.split(' ')[2]}"><i data-lucide="${currentCat.icon}" class="w-5 h-5"></i></div>
+                                    <div><h2 class="text-xl font-black text-slate-800">${currentCat.title}</h2><p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Bagian ${state.currentCatIndex + 1} / ${examData.categories.length}</p></div>
+                                </div>
+                                <div class="text-right text-xs text-slate-500 font-medium">Siswa: <span class="text-blue-600 font-bold">${state.studentInfo.name}</span></div>
+                            </div>
+                            ${currentCat.reading ? `<div class="mb-10 p-6 md:p-8 bg-white/95 rounded-[2rem] border border-blue-100 shadow-sm relative overflow-hidden backdrop-blur-md text-slate-800"><div class="absolute top-0 left-0 w-2 h-full bg-blue-600 opacity-20"></div><p class="text-slate-700 leading-relaxed font-serif text-base md:text-lg whitespace-pre-line">${currentCat.reading}</p></div>` : ''}
+                            <div class="space-y-8 mb-16">
+                                ${currentCat.questions.map((q, qIdx) => {
+                                    const key = `${currentCat.id}-${qIdx}`;
+                                    const userAns = state.userAnswers[key];
+                                    return `
+                                        <div class="bg-white/95 rounded-[2rem] p-8 md:p-10 shadow-sm border border-slate-100 backdrop-blur-sm text-slate-800">
+                                            <div class="flex gap-5 mb-8"><span class="flex-shrink-0 w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-black text-base shadow-lg">${qIdx + 1}</span><p class="text-lg md:text-xl font-bold text-slate-800 leading-snug pt-1">${q.q}</p></div>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                ${q.options.map((opt, optIdx) => `<button data-q="${key}" onclick="handleAnswer('${currentCat.id}', ${qIdx}, ${optIdx})" class="group relative text-left p-5 rounded-2xl border-2 transition-all duration-200 ${userAns === optIdx ? 'border-blue-600 bg-blue-50/80 ring-4 ring-blue-50' : 'border-slate-100 bg-slate-50/50 hover:border-slate-300 hover:bg-white'}"><div class="flex items-center gap-4"><div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 check-mark ${userAns === optIdx ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'}">${userAns === optIdx ? '<div class="w-2 h-2 bg-white rounded-full"></div>' : ''}</div><span class="text-base font-semibold leading-tight ans-text ${userAns === optIdx ? 'text-blue-800' : 'text-slate-600'}">${opt}</span></div></button>`).join('')}
+                                            </div>
+                                        </div>`;
+                                }).join('')}
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 py-12 border-t border-white/20">
+                                <button onclick="setState({currentCatIndex: state.currentCatIndex - 1}); document.querySelector('.h-screen').scrollTo(0,0);" ${state.currentCatIndex === 0 ? 'disabled' : ''} class="flex items-center gap-3 px-8 py-4 rounded-2xl font-black text-white hover:bg-white/10 disabled:text-white/30 disabled:cursor-not-allowed"><i data-lucide="chevron-left" class="w-6 h-6"></i> Kembali</button>
+                                <button onclick="${isLast ? 'finishExam()' : 'setState({currentCatIndex: state.currentCatIndex + 1}); document.querySelector(\'.h-screen\').scrollTo(0,0);'}" ${state.isSubmitting ? 'disabled' : ''} class="group flex items-center gap-3 px-12 py-5 bg-blue-600 hover:bg-blue-700 text-white rounded-3xl font-black shadow-2xl scale-100 active:scale-95 disabled:opacity-50">
+                                    ${state.isSubmitting ? '<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>' : (isLast ? 'Selesai & Kirim' : 'Kategori Berikutnya')}
+                                    ${!state.isSubmitting ? '<i data-lucide="chevron-right" class="w-6 h-6 group-hover:translate-x-1"></i>' : ''}
+                                </button>
+                            </div>
+                        </div>
+                    </main>
+                </div>`;
+        }
+
+        function renderFinished() {
+            return `
+                <div class="h-screen w-full relative flex flex-col items-center justify-center bg-slate-100" style="background-image: url('${BACKGROUND_URL}'); background-size: cover; background-position: center; background-attachment: fixed;">
+                    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px]"></div>
+                    <div class="relative z-10 max-w-xl w-[90%] bg-white/95 rounded-[2.5rem] shadow-2xl border border-white/20 p-10 text-center backdrop-blur-md">
+                        <div class="mb-8 flex justify-center"><div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center"><i data-lucide="check-circle" class="w-12 h-12 text-green-600"></i></div></div>
+                        <h1 class="text-2xl md:text-3xl font-black text-slate-800 mb-6 leading-tight">Terima kasih! Hasil ujian dan lembar jawaban Anda telah berhasil terkirim.</h1>
+                        <button onclick="window.location.reload()" class="px-10 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl transition-all shadow-lg shadow-blue-100">Selesai</button>
+                    </div>
+                </div>`;
+        }
+
+        function render() {
+            let html = '';
+            switch(state.view) {
+                case 'landing': html = renderLanding(); break;
+                case 'exam': html = renderExam(); break;
+                case 'finished': html = renderFinished(); break;
+            }
+            appRoot.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        render();
+    </script>
+</body>
+</html>
